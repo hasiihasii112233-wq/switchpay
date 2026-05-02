@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bank Account</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      width: 300px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #2a5298;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #1e3c72;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-weight: bold;
+      color: #2a5298;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h2>Bank Account</h2>
+
+    <input type="text" id="name" placeholder="Enter your name">
+    
+    <select id="type">
+      <option value="saving">Saving Account</option>
+      <option value="current">Current Account</option>
+    </select>
+
+    <button onclick="createAccount()">Create Account</button>
+
+    <div class="result" id="output"></div>
+  </div>
+
+  <script>
+    class Account {
+      constructor(name) {
+        this.name = name;
+      }
+      showtype() {
+        return "This account is generic account";
+      }
+    }
+
+    class saving extends Account {
+      showtype() {
+        return this.name + " has a Saving Account";
+      }
+    }
+
+    class current extends Account {
+      showtype() {
+        return this.name + " has a Current Account";
+      }
+    }
+
+    function createAccount() {
+      let name = document.getElementById("name").value;
+      let type = document.getElementById("type").value;
+
+      let acc;
+
+      if (type === "saving") {
+        acc = new saving(name);
+      } else {
+        acc = new current(name);
+      }
+
+      document.getElementById("output").innerText = acc.showtype();
+    }
+  </script>
+
+</body>
+</html>

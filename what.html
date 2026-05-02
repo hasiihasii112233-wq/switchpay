@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Infinite Library | All-in-One</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* --- CSS SECTION --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fcfaf7;
+            color: #1a1a1a;
+            line-height: 1.8;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 25px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #1a1a1a;
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #d4a373;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+                url('https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 10vw, 7rem);
+            margin-bottom: 10px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-style: italic;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            background: #d4a373;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: 0.4s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: #b5835a;
+            transform: translateY(-3px);
+        }
+
+        /* About Section (Long Text) */
+        .content-section {
+            padding: 150px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .content-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .content-section p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            text-align: justify;
+            color: #444;
+        }
+
+        /* Collections (Image Cards) */
+        .collections {
+            background: #1a1a1a;
+            color: white;
+            padding: 100px 50px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .card {
+            background: #252525;
+            overflow: hidden;
+            border-radius: 15px;
+            transition: 0.5s;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            opacity: 0.8;
+        }
+
+        .card-info {
+            padding: 30px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 50px;
+            text-align: center;
+            background: #fcfaf7;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="logo">LIBER.</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#philosophy">Philosophy</a></li>
+            <li><a href="#library">Library</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Beyond Words.</h1>
+            <p>Every book is a door to another dimension. Let's find yours today.</p>
+            <a href="#library" class="btn">Start Exploring</a>
+        </div>
+    </section>
+
+    <!-- PHILOSOPHY (Bari Lines) -->
+    <section id="philosophy" class="content-section">
+        <h2>The Wisdom of Pages</h2>
+        <p>In the quiet corners of our library, time seems to stand still. We believe that reading is the ultimate form
+            of empathy—allowing you to see through the eyes of someone who lived a thousand years ago or halfway across
+            the globe. Each book is a vessel of consciousness, waiting for a reader to breathe life into its ink.</p>
+
+        <p>Our collection is not just a list of titles, but a curated experience. We focus on the texture of the story,
+            the depth of the argument, and the beauty of the prose. From the heavy silence of philosophical treatises to
+            the frantic energy of modern thrillers, we provide a spectrum of human thought that is as vast as it is
+            profound.</p>
+
+        <p>Whether you are a scholar seeking ancient truths or a dreamer looking for a temporary escape, these walls
+            hold the answers you didn't even know you were looking for. Dive deep, read slowly, and let the
+            transformation begin.</p>
+    </section>
+
+    <!-- LIBRARY GRID -->
+    <section id="library" class="collections">
+        <h2 style="text-align: center; font-family: 'Playfair Display', serif; font-size: 3rem;">Our Sanctuary</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&q=80&w=600"
+                    alt="Fiction">
+                <div class="card-info">
+                    <h3>The Fiction Realm</h3>
+                    <p>Stories that challenge reality and ignite imagination.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1491843384429-171f1f0d73d1?auto=format&fit=crop&q=80&w=600"
+                    alt="Philosophy">
+                <div class="card-info">
+                    <h3>Pure Philosophy</h3>
+                    <p>Deep questions about existence, ethics, and truth.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1535905557558-afc4877ad24e?auto=format&fit=crop&q=80&w=600"
+                    alt="History">
+                <div class="card-info">
+                    <h3>Historic Archives</h3>
+                    <p>Understanding the past to build a better future.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <p>Contact us: hello@liberlibrary.com</p>
+        <p style="margin-top: 10px; font.size: 0.8rem; opacity: 0.6;">© 2026 THE INFINITE LIBRARY. ALL RIGHTS RESERVED.
+        </p>
+    </footer>
+
+    <!-- --- JS SECTION --- -->
+    <script>
+        // Smooth reveal animation on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document, querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.padding = '15px 50px';
+                nav.style.boxShadow = '0 5px 20px rgba(0,0,0,0.1)';
+            } else {
+                nav.style.padding = '25px 50px';
+                nav.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftPay Pro | Fixed PIN</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #0b0e14;
+            --card: #1c222d;
+            --accent: #00d2ff;
+            --success: #00c853;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: white;
+        }
+
+        .app-frame {
+            width: 360px;
+            height: 740px;
+            background: var(--bg);
+            border-radius: 40px;
+            position: relative;
+            overflow: hidden;
+            border: 8px solid #333;
+        }
+
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg);
+            display: none;
+            flex-direction: column;
+            padding: 20px;
+            z-index: 10;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+            color: #888;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #333;
+            background: #252a34;
+            color: white;
+        }
+
+        .main-btn {
+            background: var(--accent);
+            color: black;
+            padding: 15px;
+            border-radius: 15px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        /* Keypad UI */
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        .key {
+            height: 50px;
+            background: var(--card);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .key:active {
+            background: var(--accent);
+            color: black;
+        }
+
+        .dots {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+        }
+
+        .dot.active {
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        .header {
+            padding: 30px;
+            text-align: center;
+            background: var(--card);
+            margin: -20px -20px 20px;
+            border-radius: 0 0 30px 30px;
+        }
+
+        .balance-amt {
+            font-size: 2.2rem;
+            color: var(--accent);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-frame">
+
+        <!-- LOCK SCREEN -->
+        <div class="screen active" id="lockScreen">
+            <div style="text-align: center; margin-top: 80px;">
+                <i class="fas fa-shield-alt" style="font-size: 3rem; color: var(--accent);"></i>
+                <h2 style="margin: 20px 0;">Unlock SwiftPay</h2>
+                <div class="dots" id="lockDots">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+                <div class="keypad" id="lockKeypad"></div>
+            </div>
+        </div>
+
+        <!-- DASHBOARD -->
+        <div class="screen" id="dashboard">
+            <div class="header">
+                <p style="font-size: 0.8rem; opacity: 0.7;">Account Balance</p>
+                <h1 class="balance-amt" id="mainBal">Rs. 50,000</h1>
+            </div>
+            <button class="main-btn" onclick="showScreen('sendForm')">Send Money</button>
+        </div>
+
+        <!-- SEND FORM -->
+        <div class="screen" id="sendForm">
+            <h3 onclick="showScreen('dashboard')"><i class="fas fa-arrow-left"></i> Back</h3>
+            <div style="margin-top: 20px;">
+                <div class="input-group"><label>Name</label><input type="text" id="recName"></div>
+                <div class="input-group"><label>Number</label><input type="number" id="recNum"></div>
+                <div class="input-group"><label>Amount</label><input type="number" id="recAmt"></div>
+                <button class="main-btn" onclick="reviewTransfer()">Continue</button>
+            </div>
+        </div>
+
+        <!-- PIN CONFIRMATION -->
+        <div class="screen" id="pinScreen">
+            <h3>Confirm Payment</h3>
+            <div style="background: var(--card); padding: 20px; border-radius: 15px; margin: 20px 0;">
+                <p id="revText"></p>
+            </div>
+            <p style="text-align: center; color: #888;">Enter PIN to Accept</p>
+            <div class="dots" id="payDots">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+            <div class="keypad" id="payKeypad"></div>
+            <button onclick="showScreen('dashboard')"
+                style="background:none; border:none; color:white; width:100%; margin-top:15px;">Cancel</button>
+        </div>
+
+        <!-- SUCCESS -->
+        <div class="screen" id="successScreen"
+            style="background: var(--success); justify-content: center; align-items: center; text-align: center;">
+            <i class="fas fa-check-circle" style="font-size: 5rem;"></i>
+            <h1 style="margin-top:20px;">Sent Successfully!</h1>
+            <button class="main-btn" style="background:white; color:black; margin-top:30px;"
+                onclick="location.reload()">Home</button>
+        </div>
+
+    </div>
+
+    <script>
+        let balance = 50000;
+        let pinInput = "";
+        const CORRECT_PIN = "1234";
+        let currentMode = "LOCK"; // LOCK or PAY
+
+        // Keypad drawing function
+        function setupKeypad(id) {
+            const container = document.getElementById(id);
+            const keys = [1, 2, 3, 4, 5, 6, 7, 8, 9, 'C', 0, 'X'];
+            container.innerHTML = ''; // Clear first
+            keys.forEach(k => {
+                const btn = document.createElement('div');
+                btn.className = 'key';
+                btn.innerHTML = k === 'X' ? '<i class="fas fa-backspace"></i>' : k;
+                btn.onclick = () => handleKey(k);
+                container.appendChild(btn);
+            });
+        }
+
+        function handleKey(k) {
+            if (k === 'C') {
+                pinInput = "";
+            } else if (k === 'X') {
+                pinInput = pinInput.slice(0, -1);
+            } else if (typeof k === 'number' && pinInput.length < 4) {
+                pinInput += k;
+            }
+
+            updateDotsUI();
+
+            if (pinInput.length === 4) {
+                setTimeout(checkPin, 250);
+            }
+        }
+
+        function updateDotsUI() {
+            const dotId = (currentMode === "LOCK") ? "lockDots" : "payDots";
+            const dots = document.getElementById(dotId).querySelectorAll('.dot');
+            dots.forEach((d, i) => {
+                if (i < pinInput.length) d.classList.add('active');
+                else d.classList.remove('active');
+            });
+        }
+
+        function checkPin() {
+            if (pinInput === CORRECT_PIN) {
+                if (currentMode === "LOCK") {
+                    showScreen('dashboard');
+                } else {
+                    processFinalPayment();
+                }
+            } else {
+                alert("Incorrect PIN!");
+                pinInput = "";
+                updateDotsUI();
+            }
+        }
+
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            pinInput = ""; // Reset pin on screen change
+            if (id === 'lockScreen') { currentMode = "LOCK"; setupKeypad('lockKeypad'); }
+            if (id === 'pinScreen') { currentMode = "PAY"; setupKeypad('payKeypad'); }
+            updateDotsUI();
+        }
+
+        function reviewTransfer() {
+            const name = document.getElementById('recName').value;
+            const amt = document.getElementById('recAmt').value;
+            if (!name || !amt) return alert("Fill details!");
+
+            document.getElementById('revText').innerHTML = `Sending <b>Rs. ${amt}</b><br>to <b>${name}</b>`;
+            showScreen('pinScreen');
+        }
+
+        function processFinalPayment() {
+            const amt = document.getElementById('recAmt').value;
+            balance -= amt;
+            document.getElementById('mainBal').innerText = "Rs. " + balance.toLocaleString();
+            showScreen('successScreen');
+        }
+
+        // Initial Start
+        setupKeypad('lockKeypad');
+    </script>
+
+</body>
+
+</html>

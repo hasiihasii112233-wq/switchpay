@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PhoneZone</title>
+
+<style>
+body {
+  margin:0;
+  font-family: Arial;
+  background:#0b1d3a;
+  color:white;
+}
+
+/* NAVBAR */
+nav {
+  display:flex;
+  justify-content:space-between;
+  padding:15px;
+  background:#06142b;
+}
+nav ul {
+  display:flex;
+  list-style:none;
+}
+nav li {
+  margin:0 10px;
+  cursor:pointer;
+}
+
+/* PAGES */
+.page { display:none; padding:20px; }
+.active { display:block; }
+
+/* HERO */
+.hero { text-align:center; }
+
+.slider img {
+  width:200px;
+  animation:float 3s infinite;
+}
+
+@keyframes float {
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+  100%{transform:translateY(0)}
+}
+
+/* CARDS */
+.cards {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:15px;
+}
+
+.card {
+  background:#122b55;
+  padding:20px;
+  border-radius:10px;
+  transition:0.3s;
+}
+.card:hover {
+  transform:scale(1.05);
+  box-shadow:0 0 15px blue;
+}
+
+/* INPUTS */
+input,select {
+  padding:10px;
+  margin:10px;
+}
+
+/* FOOTER */
+footer {
+  text-align:center;
+  padding:10px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <h2>PhoneZone</h2>
+  <ul>
+    <li onclick="showPage('home')">Home</li>
+    <li onclick="showPage('deals')">Deals</li>
+    <li onclick="showPage('about')">About</li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="page active">
+  <div class="hero">
+    <h1>Best Phones, Best Prices</h1>
+    <div class="slider">
+      <img id="slider-img" src="https://via.placeholder.com/200">
+    </div>
+  </div>
+
+  <h2 style="text-align:center;">Featured Phones</h2>
+  <div class="cards">
+    <div class="card">iPhone 15</div>
+    <div class="card">Samsung S24</div>
+    <div class="card">Pixel 8</div>
+  </div>
+</section>
+
+<!-- DEALS -->
+<section id="deals" class="page">
+  <h2>Phone Deals</h2>
+
+  <input type="text" id="search" placeholder="Search phone...">
+
+  <select id="brandFilter">
+    <option value="all">All Brands</option>
+    <option value="apple">Apple</option>
+    <option value="samsung">Samsung</option>
+  </select>
+
+  <select id="priceSort">
+    <option value="default">Sort</option>
+    <option value="low">Low → High</option>
+    <option value="high">High → Low</option>
+  </select>
+
+  <div id="phoneList" class="cards"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="page">
+  <h2>About Us</h2>
+
+  <p>2019 - Started</p>
+  <p>2021 - Growth</p>
+  <p>2023 - Expansion</p>
+  <p>2025 - Leading Brand</p>
+
+  <h3>Team</h3>
+  <div class="cards">
+    <div class="card">Ali - CEO</div>
+    <div class="card">Sara - Designer</div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 PhoneZone</p>
+</footer>
+
+<script>
+// PAGE SWITCH
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// SLIDER
+const images = [
+ "https://via.placeholder.com/200/ff0000",
+ "https://via.placeholder.com/200/00ff00",
+ "https://via.placeholder.com/200/0000ff"
+];
+
+let i=0;
+setInterval(()=>{
+ i=(i+1)%images.length;
+ document.getElementById("slider-img").src=images[i];
+},4000);
+
+// PHONE DATA
+const phones=[
+ {name:"iPhone 15",brand:"apple",price:1200},
+ {name:"iPhone 14",brand:"apple",price:900},
+ {name:"Samsung S24",brand:"samsung",price:1100},
+ {name:"Samsung A54",brand:"samsung",price:400}
+];
+
+function showPhones(list){
+ let html="";
+ list.forEach(p=>{
+  html+=`<div class="card">
+   <h3>${p.name}</h3>
+   <p>$${p.price}</p>
+  </div>`;
+ });
+ document.getElementById("phoneList").innerHTML=html;
+}
+showPhones(phones);
+
+// FILTER
+document.getElementById("search").oninput=filter;
+document.getElementById("brandFilter").onchange=filter;
+document.getElementById("priceSort").onchange=filter;
+
+function filter(){
+ let list=[...phones];
+
+ let s=document.getElementById("search").value.toLowerCase();
+ let b=document.getElementById("brandFilter").value;
+ let sort=document.getElementById("priceSort").value;
+
+ if(s) list=list.filter(p=>p.name.toLowerCase().includes(s));
+ if(b!="all") list=list.filter(p=>p.brand==b);
+
+ if(sort=="low") list.sort((a,b)=>a.price-b.price);
+ if(sort=="high") list.sort((a,b)=>b.price-a.price);
+
+ showPhones(list);
+}
+</script>
+
+</body>
+</html>
